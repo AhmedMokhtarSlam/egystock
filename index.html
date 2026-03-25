@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نبض البورصة المصرية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">لوحة البورصة المصرية</p>
+          <h1>تابع أسهم البورصة المصرية مباشرة من لوحة مصممة للسوق المصري.</h1>
+          <p class="hero-text">
+            راقب الأسهم الأكثر حركة، وابحث عن الشركات المدرجة، واحفظ قائمتك
+            المفضلة، مع تحديث تلقائي للأسعار.
+          </p>
+          <div class="hero-actions">
+            <button id="refreshButton" class="primary-button">تحديث الآن</button>
+          </div>
+        </div>
+        <section class="status-card">
+          <div class="status-line">
+            <span>حالة السوق</span>
+            <strong id="marketStatusBadge" class="status-badge">جارٍ التحميل</strong>
+          </div>
+          <div class="status-grid">
+            <article>
+              <span>آخر تحديث</span>
+              <strong id="lastUpdated">-</strong>
+            </article>
+            <article>
+              <span>التحديث التلقائي</span>
+              <strong>30 ثانية</strong>
+            </article>
+            <article>
+              <span>مصدر البيانات</span>
+              <strong id="dataModeLabel">رابط السوق المباشر</strong>
+            </article>
+          </div>
+          <p id="statusMessage" class="status-message">
+            جارٍ تجهيز لوحة السوق المباشرة...
+          </p>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="summary-grid" id="summaryGrid"></section>
+        <section class="stats-strip" id="statsStrip"></section>
+
+        <section class="panel controls-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">شاشة السوق</p>
+              <h2>الأسعار المباشرة</h2>
+            </div>
+            <label class="search-field">
+              <span class="visually-hidden">ابحث في الأسهم</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="ابحث برمز السهم أو اسم الشركة"
+              />
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشركة</th>
+                  <th>آخر سعر</th>
+                  <th>التغير</th>
+                  <th>% التغير</th>
+                  <th>العرض</th>
+                  <th>الطلب</th>
+                  <th>أعلى</th>
+                  <th>أدنى</th>
+                  <th>الحجم</th>
+                  <th>المتابعة</th>
+                </tr>
+              </thead>
+              <tbody id="stocksTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="side-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">قائمة المتابعة</p>
+                <h2>الأسهم المحفوظة</h2>
+              </div>
+            </div>
+            <div id="watchlist" class="watchlist"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <tr>
+        <td colspan="10" class="empty-state">
+          لا توجد أسهم مطابقة لخيارات التصفية الحالية.
+        </td>
+      </tr>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "egx-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Egyptian Exchange stock dashboard",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
